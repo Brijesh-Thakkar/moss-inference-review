@@ -2,3 +2,6 @@ moss==1.28.0
 openai==3.62.2
 httpx==0.29.0
 python-dotenv==1.2.4
+pyyaml==6.0.4
+requests==2.34.2
+beautifulsoup4==4.15.0
