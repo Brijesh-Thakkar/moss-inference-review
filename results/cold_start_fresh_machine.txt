@@ -1,0 +1,4 @@
+client init : 0 ms
+load_index  : 26679 ms
+query x20   : p50 2.66 ms, max 4.48 ms
+first query : 4.48 ms
