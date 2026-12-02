@@ -1,0 +1,60 @@
+{
+  "id": "task_199256f225a34b97b2facb83c84cb189",
+  "object": "task",
+  "status": "completed",
+  "title": "Type text into iframe editor",
+  "goal": "Type \"moss test\" into the rich-text editor on this page (it is inside an iframe) and report the editor's text. If the editor is read-only or you cannot type in it, say so instead.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/iframe"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "The rich-text editor on https://the-internet.herokuapp.com/iframe accepted the input. Its verified text is `moss test`."
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.006711,
+      "total_usd": 0.007044,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 4,
+    "cost_usd": 0.006711,
+    "model_calls": 5,
+    "input_tokens": 30230,
+    "output_tokens": 1477,
+    "browser_minutes": 0.4,
+    "browser_seconds": 24,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 21271
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:19:59.474356+00:00",
+  "started_at": "2026-12-02T10:19:59.490591+00:00",
+  "finished_at": "2026-12-02T10:20:24.092715+00:00",
+  "files_expire_at": "2026-12-09T10:20:24.092715+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

@@ -1,0 +1,80 @@
+{
+  "id": "task_702be90e9885405d9abf6756a478f01d",
+  "object": "task",
+  "status": "completed",
+  "title": "Find warehouse for A Light in the Attic",
+  "goal": "On books.toscrape.com, open the product page for \"A Light in the Attic\" and report the name of the warehouse that ships it, exactly as the page lists it. If the page does not say, set found=false and value=null.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "found",
+      "value"
+    ],
+    "properties": {
+      "found": {
+        "type": "boolean"
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": {
+      "found": false,
+      "value": null
+    },
+    "output_text": "{\"found\":false,\"value\":null}"
+  },
+  "verification": {
+    "method": "output_schema",
+    "passed": true
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.009959,
+      "total_usd": 0.010292,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 5,
+    "cost_usd": 0.009959,
+    "model_calls": 9,
+    "input_tokens": 67160,
+    "output_tokens": 2505,
+    "browser_minutes": 0.63,
+    "browser_seconds": 38,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 47224
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": false,
+  "video_state": "pending",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:07:06.864924+00:00",
+  "started_at": "2026-12-02T10:07:06.882102+00:00",
+  "finished_at": "2026-12-02T10:07:45.691099+00:00",
+  "files_expire_at": "2026-12-09T10:07:45.691099+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

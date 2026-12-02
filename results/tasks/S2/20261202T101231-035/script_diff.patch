@@ -1,0 +1,10 @@
+--- tasks/scripts/c1_broken.py (uploaded)
++++ script after task
+@@ -11,6 +11,6 @@
+     context = browser.contexts[0] if browser.contexts else browser.new_context()
+     page = context.pages[0] if context.pages else context.new_page()
+     page.goto(URL)
+-    price = page.locator("p.price_colour").first.inner_text(timeout=5000)
++    price = page.locator("p.price_color").first.inner_text(timeout=5000)
+     print(json.dumps({"price": price.strip()}))
+     browser.close()

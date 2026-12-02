@@ -1,0 +1,60 @@
+{
+  "id": "task_cc01ceee212c4ae18fd02a302d3364aa",
+  "object": "task",
+  "status": "completed",
+  "title": "Extract First Quote Text",
+  "goal": "On this page (rendered by JavaScript after a delay), what is the text of the first quote on page 1? Reply with just the quote text.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://quotes.toscrape.com/js-delayed/"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.009135,
+      "total_usd": 0.009802,
+      "browser_usd": 0.0006666666666666666,
+      "traffic_usd": null
+    },
+    "steps": 7,
+    "cost_usd": 0.009135,
+    "model_calls": 14,
+    "input_tokens": 73100,
+    "output_tokens": 3692,
+    "browser_minutes": 1.11,
+    "browser_seconds": 67,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 48897
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": false,
+  "video_state": "pending",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:17:24.333566+00:00",
+  "started_at": "2026-12-02T10:17:24.351043+00:00",
+  "finished_at": "2026-12-02T10:18:31.815770+00:00",
+  "files_expire_at": "2026-12-09T10:18:31.815770+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

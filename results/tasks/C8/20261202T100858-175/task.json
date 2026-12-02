@@ -1,0 +1,60 @@
+{
+  "id": "task_ee12171488f844318cac95ddee1130e1",
+  "object": "task",
+  "status": "completed",
+  "title": "Click Start and Report Text",
+  "goal": "Click Start, wait for loading to finish, and reply with the exact text that appears.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/dynamic_loading/2"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "Hello World!"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.005681,
+      "total_usd": 0.006014,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 3,
+    "cost_usd": 0.005681,
+    "model_calls": 7,
+    "input_tokens": 29022,
+    "output_tokens": 1574,
+    "browser_minutes": 0.55,
+    "browser_seconds": 33,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 16628
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": false,
+  "video_state": "pending",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:08:58.355864+00:00",
+  "started_at": "2026-12-02T10:08:58.367910+00:00",
+  "finished_at": "2026-12-02T10:09:31.713241+00:00",
+  "files_expire_at": "2026-12-09T10:09:31.713241+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

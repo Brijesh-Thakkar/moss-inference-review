@@ -1,0 +1,60 @@
+{
+  "id": "task_1debdd2637224fdf9058b59834e1b16f",
+  "object": "task",
+  "status": "completed",
+  "title": "Find most quoted love author",
+  "goal": "On quotes.toscrape.com, which author has the most quotes tagged \"love\"? The tag pages paginate, so check every page. Reply with just the author name.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://quotes.toscrape.com/tag/love/"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-advanced",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "Marilyn Monroe"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.067689,
+      "total_usd": 0.068022,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 6,
+    "cost_usd": 0.067689,
+    "model_calls": 7,
+    "input_tokens": 82902,
+    "output_tokens": 687,
+    "browser_minutes": 0.47,
+    "browser_seconds": 28,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 65102
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:47:55.394038+00:00",
+  "started_at": "2026-12-02T10:47:55.412430+00:00",
+  "finished_at": "2026-12-02T10:48:24.628091+00:00",
+  "files_expire_at": "2026-12-09T10:48:24.628091+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

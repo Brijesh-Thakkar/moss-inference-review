@@ -1,0 +1,60 @@
+{
+  "id": "task_f814d674b9474782be64378ff44ed140",
+  "object": "task",
+  "status": "completed",
+  "title": "Download first txt file",
+  "goal": "On the download page, download the first file whose name ends in .txt. Reply with the file name you downloaded.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/download"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "Images.txt"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.005758,
+      "total_usd": 0.006091,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 4,
+    "cost_usd": 0.005758,
+    "model_calls": 5,
+    "input_tokens": 31925,
+    "output_tokens": 1657,
+    "browser_minutes": 0.55,
+    "browser_seconds": 33,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 22551
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:06:13.728395+00:00",
+  "started_at": "2026-12-02T10:06:13.746425+00:00",
+  "finished_at": "2026-12-02T10:06:47.405138+00:00",
+  "files_expire_at": "2026-12-09T10:06:47.405138+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

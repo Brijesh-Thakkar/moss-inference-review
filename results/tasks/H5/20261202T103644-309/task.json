@@ -1,0 +1,60 @@
+{
+  "id": "task_62e29326ece74ec695eecd6049acf5b1",
+  "object": "task",
+  "status": "completed",
+  "title": "Swap boxes A and B",
+  "goal": "Drag box A onto box B so the two boxes swap places. Then report the final left-to-right order of the box headers, e.g. \"A B\".",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/drag_and_drop"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "B A"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.009136,
+      "total_usd": 0.009469,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 5,
+    "cost_usd": 0.009136,
+    "model_calls": 9,
+    "input_tokens": 64007,
+    "output_tokens": 2796,
+    "browser_minutes": 0.69,
+    "browser_seconds": 41,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 40655
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:36:45.352062+00:00",
+  "started_at": "2026-12-02T10:36:45.362375+00:00",
+  "finished_at": "2026-12-02T10:37:27.465852+00:00",
+  "files_expire_at": "2026-12-09T10:37:27.465852+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

@@ -1,0 +1,60 @@
+{
+  "id": "task_0737bd8288124a71a44c1270a452d05f",
+  "object": "task",
+  "status": "completed",
+  "title": "Extract Shadow DOM Text",
+  "goal": "Return all the text displayed inside the shadow roots on this page (every paragraph and list item rendered by the my-paragraph elements).",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/shadowdom"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "Text rendered inside the `my-paragraph` shadow roots, in page order:\n\n- Paragraph: **Let's have some different text!**\n- List item: **Let's have some different text!**\n- List item: **In a list!**\n\nThe second shadow-root paragraph wraps the slotted list, so its text is represented by the list items rather than repeated separately. Source: [the page](https://the-internet.herokuapp.com/shadowdom)."
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.009795,
+      "total_usd": 0.010128,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 4,
+    "cost_usd": 0.009795,
+    "model_calls": 8,
+    "input_tokens": 42345,
+    "output_tokens": 3771,
+    "browser_minutes": 0.78,
+    "browser_seconds": 47,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 25750
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": false,
+  "video_state": "pending",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:20:33.790953+00:00",
+  "started_at": "2026-12-02T10:20:33.813031+00:00",
+  "finished_at": "2026-12-02T10:21:21.193107+00:00",
+  "files_expire_at": "2026-12-09T10:21:21.193107+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

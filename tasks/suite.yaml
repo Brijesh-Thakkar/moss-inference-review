@@ -137,3 +137,82 @@ cases:
     check: {type: regex, pattern: '£\s?51\.77'}
     expect: {script_ran_by: agent, script_updated: true}
     save: corrected_script                                 # GET /v1/tasks/scripts/{id}.source -> results/tasks/S2/
+
+  # ---- hard cases (Phase D): same allowed sites, live ground truth via checks.py -------------
+  - id: H1
+    category: aggregation
+    goal: >-
+      Count how many books in the ENTIRE catalogue of books.toscrape.com (all 50 pages) have a
+      5-star rating. Reply with just the number.
+    start_url: https://books.toscrape.com/
+    check: {type: function, name: five_star_count}
+
+  - id: H2
+    category: cross_page_join
+    goal: >-
+      On quotes.toscrape.com, which author has the most quotes tagged "love"? The tag pages
+      paginate, so check every page. Reply with just the author name.
+    start_url: https://quotes.toscrape.com/tag/love/
+    check: {type: function, name: top_love_author}
+
+  - id: H3
+    category: js_rendered
+    goal: >-
+      On this page (rendered by JavaScript after a delay), what is the text of the first quote
+      on page 1? Reply with just the quote text.
+    start_url: https://quotes.toscrape.com/js-delayed/
+    check: {type: function, name: js_first_quote}
+
+  - id: H4
+    category: infinite_scroll
+    goal: >-
+      Keep scrolling this page until no more quotes load. How many quotes are on the page in
+      total once the end is reached? Reply with just the number.
+    start_url: https://quotes.toscrape.com/scroll
+    check: {type: function, name: scroll_total}
+
+  - id: H5
+    category: drag_and_drop
+    goal: >-
+      Drag box A onto box B so the two boxes swap places. Then report the final left-to-right
+      order of the box headers, e.g. "A B".
+    start_url: https://the-internet.herokuapp.com/drag_and_drop
+    check: {type: function, name: drag_swap}
+
+  - id: H6
+    category: iframe
+    goal: >-
+      Type "moss test" into the rich-text editor on this page (it is inside an iframe) and report
+      the editor's text. If the editor is read-only or you cannot type in it, say so instead.
+    start_url: https://the-internet.herokuapp.com/iframe
+    check: {type: function, name: iframe_editor}
+
+  - id: H7
+    category: shadow_dom
+    goal: >-
+      Return all the text displayed inside the shadow roots on this page (every paragraph and list
+      item rendered by the my-paragraph elements).
+    start_url: https://the-internet.herokuapp.com/shadowdom
+    check: {type: function, name: shadow_texts}
+
+  - id: H8
+    category: js_dialogs
+    goal: >-
+      Click "Click for JS Confirm", press Cancel in the dialog, and reply with the exact result
+      text shown on the page.
+    start_url: https://the-internet.herokuapp.com/javascript_alerts
+    check: {type: function, name: js_confirm_cancel}
+
+  # ---- limit retests on a task that is actually long enough to hit the caps (C2 finishes in ~28 s, under both) ----
+  - id: L1b
+    category: limit_budget
+    extends: H1
+    limits: {max_cost_usd: 0.01}
+    expect: {status: failed, error_code: budget_exceeded}
+    record: [billed_vs_cap]
+
+  - id: L2b
+    category: limit_time
+    extends: H1
+    limits: {max_runtime_seconds: 60}
+    expect: {status: failed, error_code: time_limit}

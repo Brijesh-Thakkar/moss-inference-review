@@ -121,6 +121,19 @@ class Budget:
         self.spent += x
 
 
+def history_spend() -> float:
+    """Spend already recorded in summary.jsonl (so --budget caps the whole session, not one process)."""
+    f = RESULTS / "summary.jsonl"
+    total = 0.0
+    for line in f.open(encoding="utf-8") if f.exists() else []:
+        r = json.loads(line)
+        if r.get("kind") != "run":
+            continue
+        total += r.get("cost_total_usd") or 0.0
+        total += sum((x.get("billed_cost_usd") or 0.0) for x in r.get("requests", []))
+    return total
+
+
 def task_cost(task) -> tuple[float, bool]:
     c = ((task or {}).get("usage") or {}).get("cost") or {}
     total = c.get("total_usd")
@@ -211,7 +224,7 @@ def run_task(api, log, budget, case, rc, defaults, args, probe):
     run_dir = RESULTS / cid / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     body = build_body(rc, defaults, args.model)
-    summary = {"kind": "run", "case": cid, "category": rc.get("category"), "run_id": run_id, "model": body["model"],
+    summary = {"kind": "run", "case": cid, "category": rc.get("category"), "run_id": run_id, "model": body["model"], "tag": args.tag,
                "limits": body["limits"], "request_body": {k: v for k, v in body.items() if k != "output_schema"}}
     script_info = None
 
@@ -446,9 +459,10 @@ def main():
     ap.add_argument("--case", required=True, help="case id(s), comma separated, or 'all' (always run in suite order, so L4 is after L1-L3)")
     ap.add_argument("--model", default=None, help="override the model for every case")
     ap.add_argument("--repeat", type=int, default=1)
-    ap.add_argument("--budget", type=float, default=3.0, help="hard stop, summed from usage.cost.total_usd (USD)")
+    ap.add_argument("--budget", type=float, default=3.0, help="hard stop on cumulative spend (all runs in summary.jsonl), summed from usage.cost.total_usd (USD)")
     ap.add_argument("--dry-run", action="store_true", help="print request bodies, send nothing")
     ap.add_argument("--no-409-probe", action="store_true")
+    ap.add_argument("--tag", default=None, help="free-text label stored in each summary line (e.g. phaseE)")
     args = ap.parse_args()
 
     defaults, cases, by_id = load_suite()
@@ -471,6 +485,8 @@ def main():
         return
 
     log, budget = Log(), Budget(args.budget)
+    budget.spent = history_spend()
+    print(f"[budget] already spent in earlier runs: ${budget.spent:.4f}; cap ${args.budget:.2f}")
     api = Api(log)
     probe = {"armed": not args.no_409_probe}
     try:

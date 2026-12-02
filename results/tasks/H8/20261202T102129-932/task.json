@@ -1,0 +1,60 @@
+{
+  "id": "task_4116f34c482e45678f5c9264fabca7ad",
+  "object": "task",
+  "status": "completed",
+  "title": "Cancel JS Confirm Dialog",
+  "goal": "Click \"Click for JS Confirm\", press Cancel in the dialog, and reply with the exact result text shown on the page.",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://the-internet.herokuapp.com/javascript_alerts"
+  },
+  "output_schema": null,
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": null,
+    "output_text": "You clicked: Cancel"
+  },
+  "verification": {
+    "method": "agent_reported",
+    "passed": null
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.005928,
+      "total_usd": 0.006261,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 7,
+    "cost_usd": 0.005928,
+    "model_calls": 8,
+    "input_tokens": 52782,
+    "output_tokens": 1694,
+    "browser_minutes": 0.53,
+    "browser_seconds": 32,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 42860
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:21:30.121932+00:00",
+  "started_at": "2026-12-02T10:21:30.139087+00:00",
+  "finished_at": "2026-12-02T10:22:02.950167+00:00",
+  "files_expire_at": "2026-12-09T10:22:02.950167+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}

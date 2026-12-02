@@ -1,0 +1,110 @@
+{
+  "id": "task_96e0208ad33544038bc5ba82988a8427",
+  "object": "task",
+  "status": "completed",
+  "title": "Find cheapest travel books",
+  "goal": "On books.toscrape.com, open the Travel category (all pages) and return the 5 cheapest books by price, cheapest first, with title and price (number only, GBP).",
+  "environment": {
+    "type": "browser",
+    "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "books"
+    ],
+    "properties": {
+      "books": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "price"
+          ],
+          "properties": {
+            "price": {
+              "type": "number"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "maxItems": 5,
+        "minItems": 5
+      }
+    }
+  },
+  "limits": {
+    "max_cost_usd": 0.5,
+    "max_runtime_seconds": 600
+  },
+  "model": "moss-advanced",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+    "output": {
+      "books": [
+        {
+          "price": 23.21,
+          "title": "The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)"
+        },
+        {
+          "price": 26.08,
+          "title": "1,000 Places to See Before You Die"
+        },
+        {
+          "price": 30.54,
+          "title": "The Great Railway Bazaar"
+        },
+        {
+          "price": 36.94,
+          "title": "Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel"
+        },
+        {
+          "price": 37.33,
+          "title": "Under the Tuscan Sun"
+        }
+      ]
+    },
+    "output_text": "{\n  \"books\": [\n    {\n      \"title\": \"The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)\",\n      \"price\": 23.21\n    },\n    {\n      \"title\": \"1,000 Places to See Before You Die\",\n      \"price\": 26.08\n    },\n    {\n      \"title\": \"The Great Railway Bazaar\",\n      \"price\": 30.54\n    },\n    {\n      \"title\": \"Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel\",\n      \"price\": 36.94\n    },\n    {\n      \"title\": \"Under the Tuscan Sun\",\n      \"price\": 37.33\n    }\n  ]\n}"
+  },
+  "verification": {
+    "method": "output_schema",
+    "passed": true
+  },
+  "usage": {
+    "cost": {
+      "model_usd": 0.082946,
+      "total_usd": 0.083279,
+      "browser_usd": 0.0003333333333333333,
+      "traffic_usd": null
+    },
+    "steps": 5,
+    "cost_usd": 0.082946,
+    "model_calls": 6,
+    "input_tokens": 93180,
+    "output_tokens": 1224,
+    "browser_minutes": 0.74,
+    "browser_seconds": 45,
+    "browser_traffic_mb": null,
+    "cached_input_tokens": 72744
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T10:44:56.612187+00:00",
+  "started_at": "2026-12-02T10:44:56.636469+00:00",
+  "finished_at": "2026-12-02T10:45:42.189763+00:00",
+  "files_expire_at": "2026-12-09T10:45:42.189763+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+}
