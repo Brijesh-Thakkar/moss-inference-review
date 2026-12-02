@@ -1,0 +1,4 @@
+moss==1.28.0
+openai==3.62.2
+httpx==0.29.0
+python-dotenv==1.2.4
