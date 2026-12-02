@@ -1,7 +1,10 @@
 """Index scale: create indexes of 75 / 1,000 / 5,000 synthetic docs, record creation
 time, then time load_index in a FRESH Python process (subprocess) 3x each. One
 discarded warm-up subprocess per size runs first so the embedding model is already
-cached locally. All test indexes are deleted afterwards (finally block).
+cached locally. Each scale index is deleted right after it is measured (before the
+next size is created) so the project never exceeds its 3-index cap; a pre-create
+check refuses to run if creating would make more than 3. Pre-existing indexes
+(e.g. agent-memory-context) are never touched.
 No inference requests are made, so --budget is not consumed.
 """
 
@@ -39,18 +42,36 @@ def probe(name):
 
 
 def main():
-    args = base_args(__doc__).parse_args()
-    run = Run("index_scale", args.budget)
+    ap = base_args(__doc__)
+    ap.add_argument("--sizes", type=int, nargs="+", default=SIZES)
+    ap.add_argument("--subdir", default=None, help="write JSONL under results/inference/<subdir>/")
+    args = ap.parse_args()
+    run = Run("index_scale", args.budget, subdir=args.subdir)
     stamp = time.strftime("%Y%m%d%H%M%S")
     loop = asyncio.new_event_loop()
     mc = moss_client()
     created = []
     rows = []
 
+    def drop(name):
+        try:
+            ok = loop.run_until_complete(mc.delete_index(name))
+            created.remove(name)
+            run.write({"kind": "delete", "index": name, "ok": ok})
+            print(f"       deleted {name}: {ok}")
+        except Exception as e:
+            run.write({"kind": "delete", "index": name, "ok": False, "error": repr(e)})
+            print(f"!! failed to delete {name}: {e!r}")
+
     def body():
         try:
-            for n in SIZES:
+            for n in args.sizes:
                 name = f"eval-inf-scale-{n}-{stamp}"
+                existing = [i.name for i in loop.run_until_complete(mc.list_indexes())]
+                run.write({"kind": "precheck", "docs": n, "existing": existing})
+                if len(existing) >= 3:
+                    print(f"!! {len(existing)} indexes exist {existing}; creating another would exceed the cap. Stopping.")
+                    break
                 docs = synth_docs(n)
                 t0 = time.perf_counter()
                 res = loop.run_until_complete(mc.create_index(name, docs))  # wait=True: returns when built
@@ -73,15 +94,10 @@ def main():
                         loads.append(res_p["load_index_ms"])
                 rows.append({"docs": n, "create_ms": create_ms, "load_ms": loads,
                              "load_median_ms": statistics.median(loads) if loads else None})
+                drop(name)  # free the slot before the next size
         finally:
-            for name in created:
-                try:
-                    ok = loop.run_until_complete(mc.delete_index(name))
-                    run.write({"kind": "delete", "index": name, "ok": ok})
-                    print(f"deleted {name}: {ok}")
-                except Exception as e:
-                    run.write({"kind": "delete", "index": name, "ok": False, "error": repr(e)})
-                    print(f"!! failed to delete {name}: {e!r}")
+            for name in list(created):
+                drop(name)
             print(f"\n{'docs':>6} {'create ms':>10} {'load_index ms (3 fresh procs)':>32} {'median':>8}")
             for r in rows:
                 print(f"{r['docs']:>6} {r['create_ms']:>10.0f} {', '.join(f'{x:.0f}' for x in r['load_ms']):>32} "

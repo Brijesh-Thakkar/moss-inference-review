@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/brijesh-thakkar/Desktop/moss/inference/index_scale.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/home/brijesh-thakkar/Desktop/moss/inference/index_scale.py", line 91, in main
+    main_wrapper(run, body)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/brijesh-thakkar/Desktop/moss/inference/common.py", line 459, in main_wrapper
+    body()
+    ~~~~^^
+  File "/home/brijesh-thakkar/Desktop/moss/inference/index_scale.py", line 56, in body
+    res = loop.run_until_complete(mc.create_index(name, docs))  # wait=True: returns when built
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/brijesh-thakkar/Desktop/moss/.venv/lib/python3.14/site-packages/moss/client/moss_client.py", line 245, in create_index
+    return await asyncio.to_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        self._manage.create_index, name, resolved_docs, resolved_model_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+moss_core.MossError: The project's usage limit has been reached; billing must be updated before it can be used.
+   75 docs: create_index 9425 ms (doc_count=75)
+       warm-up subprocess (discarded): {'import_ms': 24.48253799957456, 'client_init_ms': 10.96660100029112, 'load_index_ms': 4741.721546000008, 'process_wall_ms': 5338.948339999661}
+       run 1: {'import_ms': 24.779610999758006, 'client_init_ms': 10.754236999673594, 'load_index_ms': 4330.6189080003605, 'process_wall_ms': 4931.927713999357}
+       run 2: {'import_ms': 27.719726000213996, 'client_init_ms': 12.253904999852239, 'load_index_ms': 4296.78329699982, 'process_wall_ms': 4903.422269000657}
+       run 3: {'import_ms': 25.09802700024011, 'client_init_ms': 11.219373000130872, 'load_index_ms': 10872.687375999703, 'process_wall_ms': 11475.637708999784}
+deleted eval-inf-scale-75-20261202134240: True
+
+  docs  create ms    load_index ms (3 fresh procs)   median
+    75       9425                4331, 4297, 10873     4331
+[summary] index_scale: requests=0 errors=none est_spend=$0.0000 (budget $1.00) -> results/inference/index_scale.jsonl

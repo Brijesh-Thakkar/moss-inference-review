@@ -123,14 +123,15 @@ def estimate_cost(model: str, usage: dict | None, retrieval: bool) -> tuple[floa
 class Run:
     """One test run: appends JSONL, tracks spend and errors, enforces --budget."""
 
-    def __init__(self, test: str, budget: float):
+    def __init__(self, test: str, budget: float, subdir: str | None = None):
         self.test = test
         self.budget = budget
         self.spent = 0.0
         self.requests = 0
         self.errors: Counter = Counter()
-        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-        self.path = RESULTS_DIR / f"{test}.jsonl"
+        out_dir = RESULTS_DIR / subdir if subdir else RESULTS_DIR
+        out_dir.mkdir(parents=True, exist_ok=True)
+        self.path = out_dir / f"{test}.jsonl"
         self._f = self.path.open("a", encoding="utf-8")
 
     def write(self, rec: dict) -> None:

@@ -1,0 +1,34 @@
+repeat     cache=on  #0  status=200 hit=n in=473 cached=0 out=18 ttft=434ms total=524ms retrieve_ms=9.3 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #1  status=200 hit=Y in=0 cached=0 out=17 ttft=329ms total=340ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #2  status=200 hit=Y in=0 cached=0 out=17 ttft=339ms total=345ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #3  status=200 hit=Y in=0 cached=0 out=17 ttft=1186ms total=1186ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #4  status=200 hit=Y in=0 cached=0 out=17 ttft=332ms total=343ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #5  status=200 hit=Y in=0 cached=0 out=17 ttft=331ms total=338ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #6  status=200 hit=Y in=0 cached=0 out=17 ttft=414ms total=414ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #7  status=200 hit=Y in=0 cached=0 out=17 ttft=326ms total=333ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #8  status=200 hit=Y in=0 cached=0 out=17 ttft=325ms total=332ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=on  #9  status=200 hit=Y in=0 cached=0 out=17 ttft=326ms total=333ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #0  status=200 hit=n in=473 cached=0 out=18 ttft=380ms total=469ms retrieve_ms=9.8 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #1  status=200 hit=n in=473 cached=0 out=18 ttft=392ms total=482ms retrieve_ms=9.3 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #2  status=200 hit=n in=473 cached=0 out=18 ttft=395ms total=705ms retrieve_ms=10.2 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #3  status=200 hit=n in=473 cached=0 out=18 ttft=416ms total=486ms retrieve_ms=9.2 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #4  status=200 hit=n in=473 cached=0 out=18 ttft=376ms total=464ms retrieve_ms=9.1 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #5  status=200 hit=n in=473 cached=0 out=18 ttft=404ms total=492ms retrieve_ms=9.1 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #6  status=200 hit=n in=473 cached=0 out=18 ttft=407ms total=479ms retrieve_ms=9.2 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #7  status=200 hit=n in=473 cached=0 out=18 ttft=388ms total=478ms retrieve_ms=9.2 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #8  status=200 hit=n in=473 cached=0 out=18 ttft=398ms total=488ms retrieve_ms=9.5 | 'The Quarrowind support hotline extension for billing questions is 4419'
+repeat     cache=off #9  status=200 hit=n in=473 cached=0 out=18 ttft=379ms total=469ms retrieve_ms=9.1 | 'The Quarrowind support hotline extension for billing questions is 4419'
+
+cache=on : reply-cache hits 9/10, cached_tokens [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], TTFT p50 332 ms, total p50 341 ms
+cache=off: reply-cache hits 0/10, cached_tokens [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], TTFT p50 393 ms, total p50 480 ms
+
+updating f02: extension 4419 -> 5523
+index update [change]: add_docs 7373 ms, job completed after 326 ms polling (1 polls), total 7699 ms
+post_update cache=on  #0  status=200 hit=Y in=0 cached=0 out=17 ttft=420ms total=420ms retrieve_ms=0.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+post_update cache=off #0  status=200 hit=n in=473 cached=0 out=18 ttft=409ms total=480ms retrieve_ms=9.0 | 'The Quarrowind support hotline extension for billing questions is 4419'
+
+verdict: INCONCLUSIVE (cache-off control does not show the new fact: update not visible to retrieval)
+  cache-on  hit=True: 'The Quarrowind support hotline extension for billing questions is 4419.'
+  cache-off hit=False: 'The Quarrowind support hotline extension for billing questions is 4419.'
+index update [restore]: add_docs 6630 ms, job completed after 466 ms polling (1 polls), total 7096 ms
+[summary] cache: requests=22 errors=none est_spend=$0.0081 (budget $1.00) -> results/inference/cache.jsonl

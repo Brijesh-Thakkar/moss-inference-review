@@ -1,0 +1,15 @@
+== responses: status=200 aborted=True chunks=5 ttft=408ms closed_at=414ms request_id=47d7f5080254403fb8e2a5e38a8357b7
+   events seen: {'response.created': 1, 'response.in_progress': 1, 'response.output_item.added': 1, 'response.content_part.added': 1, 'response.output_text.delta': 5}
+   usage received by client: None
+   text before abort: 'The rain on the Isle of Crann'
+   x-ratelimit-remaining-tokens before=2399905 after=2399905 (minus after-probe's own 92 tokens -> ~-92 tokens attributed to aborted stream; noisy)
+   est cost booked: $0.003625 ({'price_known': True, 'cost_basis': 'worst_case_no_usage'})
+
+== chat: status=200 aborted=True chunks=5 ttft=575ms closed_at=575ms request_id=d32a11378ece40dd990c7e24016c4a05
+   events seen: {'chunk': 6}
+   usage received by client: None
+   text before abort: 'The rain on the Isle of Grief'
+   x-ratelimit-remaining-tokens before=2399905 after=2399906 (minus after-probe's own 92 tokens -> ~-93 tokens attributed to aborted stream; noisy)
+   est cost booked: $0.003625 ({'price_known': True, 'cost_basis': 'worst_case_no_usage'})
+
+[summary] stream_abort: requests=6 errors=none est_spend=$0.0074 (budget $1.00) -> results/inference/stream_abort.jsonl

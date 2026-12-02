@@ -48,7 +48,7 @@ def main():
     args = ap.parse_args()
     run = Run("latency", args.budget)
     cfgs = build_configs()
-    stats = {c["label"]: {"ttft": [], "total": [], "retrieve": [], "err": 0} for c in cfgs}
+    stats = {c["label"]: {"ttft": [], "total": [], "retrieve": [], "err": 0, "empty": 0} for c in cfgs}
 
     def body():
         print("ensuring grounding index for the retrieval pair ...")
@@ -76,6 +76,8 @@ def main():
                     if rec["status"] != 200 or rec.get("stream_error"):
                         s["err"] += 1
                         continue
+                    if not (rec["output_text"] or "").strip():
+                        s["empty"] += 1  # e.g. reasoning used the whole max_tokens; no answer text
                     s["total"].append(rec["total_ms"])
                     if rec["ttft_ms"] is not None:
                         s["ttft"].append(rec["ttft_ms"])
@@ -87,17 +89,22 @@ def main():
         return f"{x:8.0f}" if x is not None else f"{'-':>8}"
 
     def report():
-        print(f"\n{'config':78} {'n':>3} {'TTFT p50':>8} {'TTFT p95':>8} {'tot p50':>8} {'tot p95':>8} {'err':>3}")
+        # n = successful requests; ttft_n = streams that produced any text (TTFT is only defined
+        # for those). Rows with empty answers are flagged: their timings do not measure an answer.
+        print(f"\n{'config':78} {'n':>3} {'ttft_n':>6} {'TTFT p50':>8} {'TTFT p95':>8} {'tot p50':>8} {'tot p95':>8} {'err':>3} {'empty':>5}")
         rows = []
         for c in cfgs:
             s = stats[c["label"]]
             row = {"config": c["label"], "n": len(s["total"]), "ttft_p50": pct(s["ttft"], 50),
                    "ttft_p95": pct(s["ttft"], 95), "total_p50": pct(s["total"], 50),
                    "total_p95": pct(s["total"], 95), "errors": s["err"],
-                   "retrieve_ms_p50": pct(s["retrieve"], 50)}
+                   "retrieve_ms_p50": pct(s["retrieve"], 50), "ttft_n": len(s["ttft"]), "empty": s["empty"]}
+            if c["stream"] and len(s["ttft"]) < max(5, len(s["total"]) // 2):
+                row["ttft_p50"] = row["ttft_p95"] = None  # too few samples to report percentiles
             rows.append(row)
-            print(f"{c['label']:78} {row['n']:>3} {f(row['ttft_p50'])} {f(row['ttft_p95'])} "
-                  f"{f(row['total_p50'])} {f(row['total_p95'])} {s['err']:>3}")
+            print(f"{c['label']:78} {row['n']:>3} {row['ttft_n'] if c['stream'] else '-':>6} {f(row['ttft_p50'])} "
+                  f"{f(row['ttft_p95'])} {f(row['total_p50'])} {f(row['total_p95'])} {s['err']:>3} "
+                  f"{s['empty']:>5}{'  <- EMPTY ANSWERS' if s['empty'] else ''}")
         pair = {r["config"]: r for r in rows if "retrieval pair" in r["config"]}
         if len(pair) == 2:
             no, yes = [pair[k] for k in sorted(pair, key=lambda k: "WITH" in k)]

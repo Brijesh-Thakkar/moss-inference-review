@@ -1,0 +1,48 @@
+ensuring grounding index for the retrieval pair ...
+18 configs x 22 rounds (2 warm-up) = 396 requests
+
+round 1/22 (warm-up) done, spend $0.0015
+round 2/22 (warm-up) done, spend $0.0030
+round 3/22 done, spend $0.0044
+round 4/22 done, spend $0.0059
+round 5/22 done, spend $0.0073
+round 6/22 done, spend $0.0088
+round 7/22 done, spend $0.0102
+round 8/22 done, spend $0.0117
+round 9/22 done, spend $0.0132
+round 10/22 done, spend $0.0146
+round 11/22 done, spend $0.0161
+round 12/22 done, spend $0.0176
+round 13/22 done, spend $0.0191
+round 14/22 done, spend $0.0206
+round 15/22 done, spend $0.0221
+round 16/22 done, spend $0.0235
+round 17/22 done, spend $0.0250
+round 18/22 done, spend $0.0265
+round 19/22 done, spend $0.0280
+round 20/22 done, spend $0.0294
+round 21/22 done, spend $0.0309
+round 22/22 done, spend $0.0324
+
+config                                                                           n TTFT p50 TTFT p95  tot p50  tot p95 err
+moss/fastlane-1 | responses | stream                                            20      374     1280      537     1435   0
+moss/fastlane-1 | responses | non-stream                                        20        -        -      538      673   0
+moss/fastlane-1 | chat | stream                                                 20      374      498      531      630   0
+moss/fastlane-1 | chat | non-stream                                             20        -        -      585     1454   0
+anthropic/claude-haiku-5.5 | responses | stream                                 20      656     1423      881     1612   0
+anthropic/claude-haiku-5.5 | responses | non-stream                             20        -        -      868     1671   0
+anthropic/claude-haiku-5.5 | chat | stream                                      20      627     1433      858     1683   0
+anthropic/claude-haiku-5.5 | chat | non-stream                                  20        -        -      917     1754   0
+google/gemini-3.5-flash-lite | responses | stream                               20      743     1665      852     1755   0
+google/gemini-3.5-flash-lite | responses | non-stream                           20        -        -      813     1707   0
+google/gemini-3.5-flash-lite | chat | stream                                    20      768     1710      862     1803   0
+google/gemini-3.5-flash-lite | chat | non-stream                                20        -        -      865     1144   0
+deepseek/deepseek-v4.1-flash | responses | stream                               20      811     1410      837     1618   0
+deepseek/deepseek-v4.1-flash | responses | non-stream                           20        -        -      786     1831   0
+deepseek/deepseek-v4.1-flash | chat | stream                                    20      685      685      813     1725   0
+deepseek/deepseek-v4.1-flash | chat | non-stream                                20        -        -      915     1829   0
+moss/fastlane-1 | responses | stream | no index (retrieval pair)                20      390     1287      545     1597   0
+moss/fastlane-1 | responses | stream | WITH index (retrieval pair)              20      391     1293      570     1599   0
+
+retrieval overhead on TTFT (fastlane, stream): p50 +1 ms, p95 +6 ms; X-Moss-Retrieve-Ms p50 = 9.75
+[summary] latency: requests=396 errors=none est_spend=$0.0324 (budget $1.00) -> results/inference/latency.jsonl

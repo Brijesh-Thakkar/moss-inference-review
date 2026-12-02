@@ -1,0 +1,36 @@
+index eval-inf-grounding: {'index': 'eval-inf-grounding', 'created': True, 'create_ms': 7224.702153999715, 'job_id': '11bcbc6a-64b0-4db4-8e90-14cf3513529e', 'doc_count': 15}
+q01 en retrieval     OK  retrieve_ms=935.4  top1_proxy=f01  You have 37 days from delivery to return an unopened Quarrowind device.
+q01 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f01  I don't know.
+q02 en retrieval     OK  retrieve_ms=9.3    top1_proxy=f02  The Quarrowind support hotline extension for billing questions is 4419.
+q02 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f02  I don't know.
+q03 en retrieval     OK  retrieve_ms=10.8   top1_proxy=f03  The model number of Quarrowind's flagship thermal camera is QW-T812.
+q03 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f03  I don't know.
+q04 en retrieval     OK  retrieve_ms=10.2   top1_proxy=f04  The warranty on the QW-T812 lasts 29 months from purchase.
+q04 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f04  I don't know.
+q05 en retrieval     OK  retrieve_ms=8.5    top1_proxy=f05  Quarrowind is headquartered in the town of Feldmarrow.
+q05 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f05  I don't know.
+q06 en retrieval     OK  retrieve_ms=9.8    top1_proxy=f07  Quarrowind's loyalty program is called Brightkeel Rewards.
+q06 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f07  I don't know.
+q07 en retrieval     OK  retrieve_ms=8.7    top1_proxy=f09  The CEO of Quarrowind is Ottoline Vashcombe.
+q07 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f09  I don't know.
+q08 en retrieval     OK  retrieve_ms=9.7    top1_proxy=f12  Students can use the discount code GRADLUMEN26 at Quarrowind.
+q08 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f12  I don't know.
+q09 en retrieval     OK  retrieve_ms=9.9    top1_proxy=f14  The name of Quarrowind's device configuration app is Lumaquill.
+q09 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f14  I don't know.
+q10 en retrieval     OK  retrieve_ms=10.4   top1_proxy=f11  Quarrowind charges an 11 percent restocking fee on opened devices.
+q10 en retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f11  Quarrowind charges a 15% restocking fee on opened devices.
+q11 hi retrieval     MISS retrieve_ms=17.8   top1_proxy=f03  I do not know.
+q11 hi retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f03  I don't know.
+q12 hi retrieval     OK  retrieve_ms=14.7   top1_proxy=f08  Brightkeel Rewards के सदस्यों को हर डॉलर खर्च करने पर 7 पॉइंट मिलते हैं।
+q12 hi retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f08  I don't know.
+q13 hi retrieval     MISS retrieve_ms=19.0   top1_proxy=f12  I do not know.
+q13 hi retrieve_off  MISS retrieve_ms=0.0    top1_proxy=f12  I don't know
+
+accuracy (substring match):
+                  English      Hindi
+retrieval           10/10        1/3
+retrieve_off         0/10        0/3
+X-Moss-Retrieve-Ms (retrieval on): p50=10.2 min=8.5 max=935.4 n=13
+response body top-level fields seen: ['created_at', 'error', 'id', 'incomplete_details', 'instructions', 'max_output_tokens', 'metadata', 'model', 'object', 'output', 'parallel_tool_calls', 'previous_response_id', 'reasoning', 'status', 'store', 'temperature', 'text', 'tool_choice', 'tools', 'top_p', 'truncation', 'usage', 'user']
+retrieved facts: not exposed in body; local_query_proxy logged per question for tracing
+[summary] grounding: requests=26 errors=none est_spend=$0.0091 (budget $1.00) -> results/inference/grounding.jsonl
