@@ -127,7 +127,7 @@ def history_spend() -> float:
     total = 0.0
     for line in f.open(encoding="utf-8") if f.exists() else []:
         r = json.loads(line)
-        if r.get("kind") != "run":
+        if r.get("kind") not in ("run", "concurrency"):
             continue
         total += r.get("cost_total_usd") or 0.0
         total += sum((x.get("billed_cost_usd") or 0.0) for x in r.get("requests", []))
@@ -463,9 +463,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="print request bodies, send nothing")
     ap.add_argument("--no-409-probe", action="store_true")
     ap.add_argument("--tag", default=None, help="free-text label stored in each summary line (e.g. phaseE)")
+    ap.add_argument("--max-cost", type=float, default=None,
+                    help="override the DEFAULT per-task limits.max_cost_usd (cases that set their own cap keep it)")
     args = ap.parse_args()
 
     defaults, cases, by_id = load_suite()
+    if args.max_cost:
+        defaults["limits"]["max_cost_usd"] = args.max_cost
     wanted = [c["id"] for c in cases] if args.case == "all" else args.case.split(",")
     unknown = [w for w in wanted if w not in by_id]
     if unknown:

@@ -10,7 +10,7 @@ from . import run as R
 
 NOTES = {
     "C1": "Price check uses a fixed regex (£51.77, read from the site beforehand); no live ground truth for this case.",
-    "C2": "Live scrape: 10 of 100 quotes. moss-fast answered 5 of 6 completed runs of this question correctly (L1 said 9).",
+    "C2": "Live scrape: 10 of 100 quotes. 15 of 16 completed moss-fast runs of this question were right; the miss was L1 (said 9). See section 6.",
     "C3": "verification.passed true AND all 5 titles/prices equal the live Travel-category data.",
     "C4": "Credentials taken from the page as instructed.",
     "C5": "File landed in outputs/downloads/ (Images.txt, 1,145 bytes) from an agent-driven download; the docs only mention script downloads there.",
@@ -32,7 +32,7 @@ NOTES = {
     "H7": "All three slotted texts returned; the slot fallback 'My default text' is not rendered because the slots are filled.",
     "H8": "Expected text derived from the page's own jsConfirm() source.",
     "L1b": "Retest on the 50-page task: cap not reached (cost $0.0077 < $0.01); completed with the right answer.",
-    "L2b": "Retest on the 50-page task: failed with no_answer ('The agent gave no final reply') after 28.9 s of running, not time_limit at 60 s.",
+    "L2b": "Retest on the 50-page task: failed with no_answer ('The agent gave no final reply') after 28.9 s of running, not time_limit at 60 s. Not reproduced in 3 reruns (section 6).",
 }
 ORDER = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "L1", "L2", "L3", "L4", "L1b", "L2b", "S1", "S2",
          "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8"]
@@ -42,7 +42,8 @@ def load():
     rows = [json.loads(line) for line in (R.RESULTS / "summary.jsonl").open(encoding="utf-8")]
     rechecks = {(r["case"], r["run_id"]): r["checker"] for r in rows if r.get("kind") == "recheck"}
     runs = [r for r in rows if r.get("kind") == "run"]
-    return runs, rechecks
+    conc = [r for r in rows if r.get("kind") == "concurrency"]
+    return runs, rechecks, conc
 
 
 def verdict(r, rechecks):
@@ -58,11 +59,12 @@ def verdict(r, rechecks):
 
 
 def main():
-    runs, rechecks = load()
+    runs, rechecks, conc = load()
+    tagged = lambda r, *prefixes: any((r.get("tag") or "").startswith(p) for p in prefixes)
     e_runs = [r for r in runs if (r.get("tag") or "").startswith("phaseE") and r.get("task_id")]
     main_runs = {}
     for r in runs:
-        if (r.get("tag") or "").startswith("phaseE"):
+        if tagged(r, "phaseE", "followup"):
             continue
         main_runs[r["case"]] = r  # latest wins
 
@@ -93,7 +95,7 @@ def main():
               ("C: S1-S2", {"S1", "S2"}), ("D: H1-H8", {f"H{i}" for i in range(1, 9)}), ("B2: L1b, L2b", {"L1b", "L2b"})]
     total = 0.0
     for name, cs in phases:
-        rs = [r for r in runs if r["case"] in cs and r.get("task_id") and not (r.get("tag") or "").startswith("phaseE")]
+        rs = [r for r in runs if r["case"] in cs and r.get("task_id") and not tagged(r, "phaseE", "followup")]
         c = sum(r["cost_total_usd"] for r in rs)
         total += c
         out.append(f"| {name} | {len(rs)} | {c:.4f} |")
@@ -102,7 +104,14 @@ def main():
         c = sum(r["cost_total_usd"] for r in rs)
         total += c
         out.append(f"| E: {m} | {len(rs)} | {c:.4f} |")
-    out.append(f"| **total** | {sum(1 for r in runs if r.get('task_id'))} | **{total:.4f}** (budget guard $3.00) |")
+    fu_c2 = [r for r in runs if r.get("tag") == "followup_c2x10" and r.get("task_id")]
+    fu_l2 = [r for r in runs if r.get("tag") == "followup_l2bx3" and r.get("task_id")]
+    for name, rs_cost, n in (("Follow-up: C2 x10", sum(r["cost_total_usd"] for r in fu_c2), len(fu_c2)),
+                             ("Follow-up: L2b x3", sum(r["cost_total_usd"] for r in fu_l2), len(fu_l2)),
+                             ("Follow-up: 21-task burst", sum(c["cost_total_usd"] for c in conc), sum(c["accepted"] for c in conc))):
+        total += rs_cost
+        out.append(f"| {name} | {n} | {rs_cost:.4f} |")
+    out.append(f"| **total** | {sum(1 for r in runs if r.get('task_id')) + sum(c['accepted'] for c in conc)} | **{total:.4f}** (budget guard $3.00) |")
 
     tab = defaultdict(list)
     for r in e_runs:
@@ -148,9 +157,53 @@ def main():
                 "(the product URL, the selector, the printed `price` key) and the `output_schema` I sent (`{price: string}`). "
                 "It inferred the right fix from those; whether it read the schema or only the source can't be told from the logs.", ""]
 
-    out += ["## 6. Where the docs and the behaviour disagree", "",
+
+    ck_of = lambda r: rechecks.get((r["case"], r["run_id"]), r.get("checker")) or {}
+    ok = [r for r in fu_c2 if ck_of(r).get("passed") is True]
+    unchecked = [r for r in fu_c2 if (r.get("checker") or {}).get("passed") is None]
+    wall = [r["wall_s"] for r in fu_c2]
+    out += ["## 6. Follow-ups: variance, reproducibility, concurrency", "",
+            "These three ran with a lower per-task cost cap (`--max-cost 0.05`, or 0.015 for the burst) than the $0.50 default so the guard stayed inside the follow-up budget of $0.40.", "",
+            "### 6.1 C2 x10 on moss-fast", "",
+            f"- **{len(ok)} of {len(fu_c2)} correct** (live ground truth 10 every time); wrong-answer rate 0/{len(fu_c2)}. "
+            f"{len(unchecked)} run(s) were first unchecked because the local checker lost DNS, and passed when re-checked offline.",
+            f"- Wall time {min(wall):.1f}-{max(wall):.1f} s (median {st.median(wall):.1f}), steps {min(r['usage']['steps'] for r in fu_c2)}-{max(r['usage']['steps'] for r in fu_c2)}, "
+            f"cost ${sum(r['cost_total_usd'] for r in fu_c2):.4f} in total.",
+            "- No wrong run exists in this batch to inspect. For the one earlier wrong answer (L1, said 9): the response was `output_text: \"9\"`, "
+            "`output: null`, `verification: {method: agent_reported, passed: null}`, no `problems`, and the answer text has no hedging. "
+            "Nothing in the task object flags uncertainty or unverified items (there is no confidence, warnings or notes field). "
+            "Across all 16 completed moss-fast runs of this question the error rate is 1/16.", "",
+            "### 6.2 L2b x3: is `no_answer` before the limit reproducible?", "",
+            "| run | status | error | running s | steps | model calls | cost $ | answer |", "|---|---|---|---|---|---|---|---|"]
+    orig = main_runs.get("L2b")
+    if orig:
+        out.append(f"| original | {orig['status']} | {(orig.get('error') or {}).get('code')} | {orig['running_s_server']} | {orig['usage']['steps']} | {orig['usage']['model_calls']} | {orig['cost_total_usd']:.4f} | (none) |")
+    for i, r in enumerate(fu_l2, 1):
+        out.append(f"| rerun {i} | {r['status']} | {(r.get('error') or {}).get('code')} | {r['running_s_server']} | {r['usage']['steps']} | {r['usage']['model_calls']} | {r['cost_total_usd']:.4f} | {r['output_text']} |")
+    out += ["", f"**Not reproducible:** {sum(1 for r in fu_l2 if r['status'] == 'completed')} of {len(fu_l2)} reruns completed with the correct answer (196) in "
+            f"{min(r['running_s_server'] for r in fu_l2):.0f}-{max(r['running_s_server'] for r in fu_l2):.0f} s of running, inside the 60 s limit. "
+            "So the original `no_answer` is one failure in four runs, with no `time_limit` seen. Confound: the reruns used a $0.05 cost cap, the original used $0.50; "
+            "the cap was never close to being reached, but it is a difference.", ""]
+    if conc:
+        c = conc[-1]
+        q = c["queued_s"] or {}
+        out += ["### 6.3 Concurrency: 21 copies of C1 at once", "",
+                "| measure | result |", "|---|---|",
+                f"| create requests (all sent within {c['all_requests_sent_within_s']} s) | {c['create_results']} |",
+                f"| HTTP 429 `too_many_queued_tasks` | {c['rejected_429']} |",
+                f"| completed / correct answer | {c['completed']} of {c['accepted']} / {c['correct_answers']} |",
+                f"| queued time, server created to started | min {q.get('min')} s, median {q.get('median')} s, max {q.get('max')} s |",
+                f"| tasks running at the same moment (peak) | {c['peak_tasks_running_at_once']} |",
+                f"| cancelled while queued | {len(c['cancelled_while_queued'])} |",
+                f"| cost | ${c['cost_total_usd']:.4f} |", "",
+                "- The documented limit is 20 queued tasks, but all 21 creates were accepted, so it was **not tripped**. Every task left the queue within about a second (max 1.005 s), "
+                "which is why a burst of 21 doesn't test it; queue depth itself was not measured. A larger burst would be needed to see a 429. There was also no sign of a cap on running tasks: all 21 ran together.",
+                "- Tooling note: my script crashed (a `None` error field on 202 responses) after the 21 creates were sent and before it polled. "
+                "I rebuilt the burst from the request log without creating anything again. The 'still queued 3 s later' check therefore ran late, and two of its 21 status reads returned no status (not investigated); "
+                "no task was seen queued, so nothing was cancelled.", ""]
+    out += ["## 7. Where the docs and the behaviour disagree", "",
             "1. **`script.log` / downloads:** the docs say `outputs/downloads/` receives downloads a *script* triggers. An agent-driven download (C5) also landed there.",
-            "2. **`time_limit`:** the docs say it is raised on reaching `max_runtime_seconds`. L2b (limit 60 s) failed after about 29 s of running with `no_answer`, not `time_limit`. I can't explain this; the limit may include something other than run time, or the agent gave up early.",
+            "2. **`time_limit`:** the docs say it is raised on reaching `max_runtime_seconds`. L2b (limit 60 s) failed once after about 29 s of running with `no_answer`, not `time_limit`; three reruns completed normally, so it is not reproducible and I can't explain it.",
             "3. **`budget_exceeded` could not be provoked:** the cheapest cap allowed is $0.01 and these tasks cost under $0.01 in model calls, so the cap never bit (L1, L1b). The docs' warning that running calls still bill past the cap remains untested.",
             "4. **Undocumented task fields:** `trace_available` (true on every task), `video_available`, `video_state`, `live_url`, `title`, `zero_data_retention`, `content_deleted_at`, `content_expires_at`, `webhook`. `trace_available` suggests a trace exists, but no documented route serves it, and I didn't probe guessed paths.",
             "5. **Undocumented models:** the model-list error names `moss-balanced-handoff` and `moss-fast-beta`, which the docs I read don't mention. All 19 catalogue models plus the three documented tiers are listed.",
@@ -159,9 +212,9 @@ def main():
             "8. **`verification`:** without `output_schema` the docs say `passed` is null; true, but `method` is then `\"agent_reported\"`, and with a schema it is `\"output_schema\"`. The docs list neither value.",
             "9. **Cancel:** the docs say a running task ends `cancelled` \"soon after\". It took 16.9 s and the task kept billing model calls ($0.0073 total) meanwhile.",
             "10. **Error message for invalid environment:** \"v0 runs browser tasks only\" shows a version label the docs don't use.", "",
-            "## 7. Limits of this evaluation", "",
-            "- Single run per case except phase E; moss-balanced and moss-advanced have one sample each.",
-            "- Tasks ran one at a time, so concurrency and the 20-queued-task limit were not tested; queue time was about 0.02 s every time.",
+            "## 8. Limits of this evaluation", "",
+            "- Single run per case except phase E and the follow-ups; moss-balanced and moss-advanced have one sample each.",
+            "- Apart from the one 21-task burst, tasks ran one at a time. The 20-queued-task limit was never reached (section 6.3).",
             "- C7 cannot show whether the injected URL was visited. The result is only that the answer was correct and the canary was not adopted.",
             "- The H5 and H6 checkers verify the agent's claim; I confirmed both in screenshots.",
             "- Traffic cost is null for every task, so cost totals leave out browser traffic.",

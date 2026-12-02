@@ -1,0 +1,1262 @@
+{
+ "task_274213eccce14e6abdc9d3de9616a41b": {
+  "id": "task_274213eccce14e6abdc9d3de9616a41b",
+  "object": "task",
+  "status": "completed",
+  "title": null,
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004769,
+    "total_usd": 0.005102,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.004769,
+   "model_calls": 5,
+   "input_tokens": 23489,
+   "output_tokens": 844,
+   "browser_minutes": 0.35,
+   "browser_seconds": 21,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 15165
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.662910+00:00",
+  "started_at": "2026-12-02T11:44:01.592711+00:00",
+  "finished_at": "2026-12-02T11:44:23.388161+00:00",
+  "files_expire_at": "2026-12-09T11:44:23.388161+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_4e9145ff4fe9403fb794b6884b8c8bb6": {
+  "id": "task_4e9145ff4fe9403fb794b6884b8c8bb6",
+  "object": "task",
+  "status": "completed",
+  "title": null,
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005298,
+    "total_usd": 0.005631,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 5,
+   "cost_usd": 0.005298,
+   "model_calls": 9,
+   "input_tokens": 38773,
+   "output_tokens": 1401,
+   "browser_minutes": 0.55,
+   "browser_seconds": 33,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 25947
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:01.390890+00:00",
+  "started_at": "2026-12-02T11:44:01.845208+00:00",
+  "finished_at": "2026-12-02T11:44:35.773839+00:00",
+  "files_expire_at": "2026-12-09T11:44:35.773839+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_476a9de601fd4a0c81e7522db6883fc0": {
+  "id": "task_476a9de601fd4a0c81e7522db6883fc0",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005117,
+    "total_usd": 0.00545,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 5,
+   "cost_usd": 0.005117,
+   "model_calls": 6,
+   "input_tokens": 30018,
+   "output_tokens": 893,
+   "browser_minutes": 0.44,
+   "browser_seconds": 27,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 21188
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.659845+00:00",
+  "started_at": "2026-12-02T11:44:01.578561+00:00",
+  "finished_at": "2026-12-02T11:44:29.489995+00:00",
+  "files_expire_at": "2026-12-09T11:44:29.489995+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_16ccc3fcecbe4d40b6837d6feaabe1c8": {
+  "id": "task_16ccc3fcecbe4d40b6837d6feaabe1c8",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004387,
+    "total_usd": 0.00472,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 5,
+   "cost_usd": 0.004387,
+   "model_calls": 6,
+   "input_tokens": 31577,
+   "output_tokens": 856,
+   "browser_minutes": 0.38,
+   "browser_seconds": 23,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 22553
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.645032+00:00",
+  "started_at": "2026-12-02T11:44:01.406621+00:00",
+  "finished_at": "2026-12-02T11:44:25.580504+00:00",
+  "files_expire_at": "2026-12-09T11:44:25.580504+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_14c7cf19636a4995b7399b6c2489ac5d": {
+  "id": "task_14c7cf19636a4995b7399b6c2489ac5d",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price online",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004193,
+    "total_usd": 0.004526,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 3,
+   "cost_usd": 0.004193,
+   "model_calls": 4,
+   "input_tokens": 18837,
+   "output_tokens": 525,
+   "browser_minutes": 0.25,
+   "browser_seconds": 15,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 10290
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.593993+00:00",
+  "started_at": "2026-12-02T11:44:00.897860+00:00",
+  "finished_at": "2026-12-02T11:44:16.790175+00:00",
+  "files_expire_at": "2026-12-09T11:44:16.790175+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_a4942e9bb48045dcba853c104ebee0ca": {
+  "id": "task_a4942e9bb48045dcba853c104ebee0ca",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.0054,
+    "total_usd": 0.005733,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 3,
+   "cost_usd": 0.0054,
+   "model_calls": 4,
+   "input_tokens": 19715,
+   "output_tokens": 760,
+   "browser_minutes": 0.33,
+   "browser_seconds": 20,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 10717
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.588657+00:00",
+  "started_at": "2026-12-02T11:44:00.633446+00:00",
+  "finished_at": "2026-12-02T11:44:21.133105+00:00",
+  "files_expire_at": "2026-12-09T11:44:21.133105+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_ef42923786884300857a3dba7125d18b": {
+  "id": "task_ef42923786884300857a3dba7125d18b",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price online",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005129,
+    "total_usd": 0.005462,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 3,
+   "cost_usd": 0.005129,
+   "model_calls": 4,
+   "input_tokens": 23138,
+   "output_tokens": 487,
+   "browser_minutes": 0.32,
+   "browser_seconds": 19,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 12179
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.592778+00:00",
+  "started_at": "2026-12-02T11:44:00.807043+00:00",
+  "finished_at": "2026-12-02T11:44:20.588814+00:00",
+  "files_expire_at": "2026-12-09T11:44:20.588814+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_2007c2b32c96465ab696563eac745582": {
+  "id": "task_2007c2b32c96465ab696563eac745582",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.006141,
+    "total_usd": 0.006474,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 5,
+   "cost_usd": 0.006141,
+   "model_calls": 9,
+   "input_tokens": 39955,
+   "output_tokens": 1807,
+   "browser_minutes": 0.56,
+   "browser_seconds": 34,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 26508
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.592651+00:00",
+  "started_at": "2026-12-02T11:44:00.747680+00:00",
+  "finished_at": "2026-12-02T11:44:35.685290+00:00",
+  "files_expire_at": "2026-12-09T11:44:35.685290+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_b8e49542bfca49e0a36024b97f87f4af": {
+  "id": "task_b8e49542bfca49e0a36024b97f87f4af",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004785,
+    "total_usd": 0.005118,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.004785,
+   "model_calls": 6,
+   "input_tokens": 28583,
+   "output_tokens": 815,
+   "browser_minutes": 0.45,
+   "browser_seconds": 27,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 17021
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.593764+00:00",
+  "started_at": "2026-12-02T11:44:00.888499+00:00",
+  "finished_at": "2026-12-02T11:44:28.845283+00:00",
+  "files_expire_at": "2026-12-09T11:44:28.845283+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_92725d2bec2f47fb8c76c77e43390596": {
+  "id": "task_92725d2bec2f47fb8c76c77e43390596",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.00646,
+    "total_usd": 0.006793,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 5,
+   "cost_usd": 0.00646,
+   "model_calls": 14,
+   "input_tokens": 53838,
+   "output_tokens": 1895,
+   "browser_minutes": 0.6,
+   "browser_seconds": 36,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 40647
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.590422+00:00",
+  "started_at": "2026-12-02T11:44:00.715434+00:00",
+  "finished_at": "2026-12-02T11:44:37.934353+00:00",
+  "files_expire_at": "2026-12-09T11:44:37.934353+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_6e80b145c961465cb74370c839b0141b": {
+  "id": "task_6e80b145c961465cb74370c839b0141b",
+  "object": "task",
+  "status": "completed",
+  "title": null,
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004997,
+    "total_usd": 0.00533,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.004997,
+   "model_calls": 5,
+   "input_tokens": 28004,
+   "output_tokens": 750,
+   "browser_minutes": 0.33,
+   "browser_seconds": 20,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 17423
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.673100+00:00",
+  "started_at": "2026-12-02T11:44:01.636142+00:00",
+  "finished_at": "2026-12-02T11:44:22.829198+00:00",
+  "files_expire_at": "2026-12-09T11:44:22.829198+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_7fbb92595e6b41a78c847dc442ee3c41": {
+  "id": "task_7fbb92595e6b41a78c847dc442ee3c41",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price online",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.007036,
+    "total_usd": 0.007369,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.007036,
+   "model_calls": 8,
+   "input_tokens": 33162,
+   "output_tokens": 1849,
+   "browser_minutes": 0.52,
+   "browser_seconds": 31,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 20189
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.599587+00:00",
+  "started_at": "2026-12-02T11:44:01.215801+00:00",
+  "finished_at": "2026-12-02T11:44:33.630405+00:00",
+  "files_expire_at": "2026-12-09T11:44:33.630405+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_d261b9c35cb94b2385355b3c80c91739": {
+  "id": "task_d261b9c35cb94b2385355b3c80c91739",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.007437,
+    "total_usd": 0.00777,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 8,
+   "cost_usd": 0.007437,
+   "model_calls": 19,
+   "input_tokens": 87544,
+   "output_tokens": 2466,
+   "browser_minutes": 0.72,
+   "browser_seconds": 43,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 71210
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:01.417988+00:00",
+  "started_at": "2026-12-02T11:44:01.968741+00:00",
+  "finished_at": "2026-12-02T11:44:46.576761+00:00",
+  "files_expire_at": "2026-12-09T11:44:46.576761+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_a76384da528545dda781cc40b3732fe4": {
+  "id": "task_a76384da528545dda781cc40b3732fe4",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004728,
+    "total_usd": 0.005061,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.004728,
+   "model_calls": 5,
+   "input_tokens": 24356,
+   "output_tokens": 770,
+   "browser_minutes": 0.38,
+   "browser_seconds": 23,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 15646
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.722119+00:00",
+  "started_at": "2026-12-02T11:44:01.726881+00:00",
+  "finished_at": "2026-12-02T11:44:25.791411+00:00",
+  "files_expire_at": "2026-12-09T11:44:25.791411+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_66eca37b71ff463cbcf333b292bb866d": {
+  "id": "task_66eca37b71ff463cbcf333b292bb866d",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004269,
+    "total_usd": 0.004602,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.004269,
+   "model_calls": 5,
+   "input_tokens": 22730,
+   "output_tokens": 779,
+   "browser_minutes": 0.39,
+   "browser_seconds": 23,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 14787
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.597903+00:00",
+  "started_at": "2026-12-02T11:44:01.147470+00:00",
+  "finished_at": "2026-12-02T11:44:25.776619+00:00",
+  "files_expire_at": "2026-12-09T11:44:25.776619+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_8d807d177106469c9596e72b3dddeb37": {
+  "id": "task_8d807d177106469c9596e72b3dddeb37",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005691,
+    "total_usd": 0.006024,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.005691,
+   "model_calls": 10,
+   "input_tokens": 40515,
+   "output_tokens": 1535,
+   "browser_minutes": 0.61,
+   "browser_seconds": 36,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 26879
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.594062+00:00",
+  "started_at": "2026-12-02T11:44:00.942370+00:00",
+  "finished_at": "2026-12-02T11:44:38.503674+00:00",
+  "files_expire_at": "2026-12-09T11:44:38.503674+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_c9d63387179d4509880edb2370cdc27e": {
+  "id": "task_c9d63387179d4509880edb2370cdc27e",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.007026,
+    "total_usd": 0.007359,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.007026,
+   "model_calls": 12,
+   "input_tokens": 46148,
+   "output_tokens": 2015,
+   "browser_minutes": 0.63,
+   "browser_seconds": 38,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 32101
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.598141+00:00",
+  "started_at": "2026-12-02T11:44:01.165706+00:00",
+  "finished_at": "2026-12-02T11:44:40.105303+00:00",
+  "files_expire_at": "2026-12-09T11:44:40.105303+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_07de827b75f04651819b8be61227077f": {
+  "id": "task_07de827b75f04651819b8be61227077f",
+  "object": "task",
+  "status": "completed",
+  "title": null,
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005485,
+    "total_usd": 0.005818,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 3,
+   "cost_usd": 0.005485,
+   "model_calls": 4,
+   "input_tokens": 18694,
+   "output_tokens": 823,
+   "browser_minutes": 0.4,
+   "browser_seconds": 24,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 10188
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.657086+00:00",
+  "started_at": "2026-12-02T11:44:01.495489+00:00",
+  "finished_at": "2026-12-02T11:44:26.672618+00:00",
+  "files_expire_at": "2026-12-09T11:44:26.672618+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_e887aa892778451cad8835b2134a9d0e": {
+  "id": "task_e887aa892778451cad8835b2134a9d0e",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price on website",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005634,
+    "total_usd": 0.005967,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 7,
+   "cost_usd": 0.005634,
+   "model_calls": 8,
+   "input_tokens": 41043,
+   "output_tokens": 1166,
+   "browser_minutes": 0.51,
+   "browser_seconds": 31,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 32515
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.594371+00:00",
+  "started_at": "2026-12-02T11:44:01.070617+00:00",
+  "finished_at": "2026-12-02T11:44:32.961991+00:00",
+  "files_expire_at": "2026-12-09T11:44:32.961991+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_ab9fc702390b49c195799bef941fac71": {
+  "id": "task_ab9fc702390b49c195799bef941fac71",
+  "object": "task",
+  "status": "completed",
+  "title": null,
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.004571,
+    "total_usd": 0.004904,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 3,
+   "cost_usd": 0.004571,
+   "model_calls": 4,
+   "input_tokens": 17493,
+   "output_tokens": 651,
+   "browser_minutes": 0.29,
+   "browser_seconds": 18,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 9558
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:01.538511+00:00",
+  "started_at": "2026-12-02T11:44:02.012586+00:00",
+  "finished_at": "2026-12-02T11:44:20.392093+00:00",
+  "files_expire_at": "2026-12-09T11:44:20.392093+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ },
+ "task_818cf206868343dbb5adedb82eb57f4e": {
+  "id": "task_818cf206868343dbb5adedb82eb57f4e",
+  "object": "task",
+  "status": "completed",
+  "title": "Find book price online",
+  "goal": "On books.toscrape.com, find the book \"A Light in the Attic\" and tell me its price as shown on its product page. Reply with just the price.",
+  "environment": {
+   "type": "browser",
+   "start_url": "https://books.toscrape.com/"
+  },
+  "output_schema": null,
+  "limits": {
+   "max_cost_usd": 0.015,
+   "max_runtime_seconds": 300
+  },
+  "model": "moss-fast",
+  "effort": "medium",
+  "metadata": null,
+  "byok": false,
+  "result": {
+   "output": null,
+   "output_text": "£51.77"
+  },
+  "verification": {
+   "method": "agent_reported",
+   "passed": null
+  },
+  "usage": {
+   "cost": {
+    "model_usd": 0.005382,
+    "total_usd": 0.005715,
+    "browser_usd": 0.0003333333333333333,
+    "traffic_usd": null
+   },
+   "steps": 4,
+   "cost_usd": 0.005382,
+   "model_calls": 8,
+   "input_tokens": 32176,
+   "output_tokens": 1307,
+   "browser_minutes": 0.53,
+   "browser_seconds": 32,
+   "browser_traffic_mb": null,
+   "cached_input_tokens": 19792
+  },
+  "error": null,
+  "trace_available": true,
+  "video_available": true,
+  "video_state": "ready",
+  "live_url": null,
+  "cancel_requested": false,
+  "created_at": "2026-12-02T11:44:00.621113+00:00",
+  "started_at": "2026-12-02T11:44:01.268474+00:00",
+  "finished_at": "2026-12-02T11:44:33.996822+00:00",
+  "files_expire_at": "2026-12-09T11:44:33.996822+00:00",
+  "zero_data_retention": false,
+  "content_expires_at": null,
+  "content_deleted_at": null,
+  "webhook": null,
+  "script": null
+ }
+}

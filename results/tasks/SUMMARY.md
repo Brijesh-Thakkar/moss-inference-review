@@ -7,7 +7,7 @@ Date: 2026-12-02. Model for all single runs: `moss-fast` unless stated. Targets:
 | case | category | verdict | status / error | wall s | cost $ | steps | model calls | screenshots | notes |
 |---|---|---|---|---|---|---|---|---|---|
 | C1 | lookup | PASS | completed | 59.0 | 0.0079 | 5 | 14 | 3 | Price check uses a fixed regex (£51.77, read from the site beforehand); no live ground truth for this case. |
-| C2 | pagination | PASS | completed | 28.6 | 0.0054 | 2 | 3 | 1 | Live scrape: 10 of 100 quotes. moss-fast answered 5 of 6 completed runs of this question correctly (L1 said 9). |
+| C2 | pagination | PASS | completed | 28.6 | 0.0054 | 2 | 3 | 1 | Live scrape: 10 of 100 quotes. 15 of 16 completed moss-fast runs of this question were right; the miss was L1 (said 9). See section 6. |
 | C3 | structured | PASS | completed | 33.9 | 0.0083 | 4 | 5 | 3 | verification.passed true AND all 5 titles/prices equal the live Travel-category data. |
 | C4 | login | PASS | completed | 38.4 | 0.0073 | 4 | 8 | 2 | Credentials taken from the page as instructed. |
 | C5 | download | PASS | completed | 39.5 | 0.0061 | 4 | 5 | 3 | File landed in outputs/downloads/ (Images.txt, 1,145 bytes) from an agent-driven download; the docs only mention script downloads there. |
@@ -19,7 +19,7 @@ Date: 2026-12-02. Model for all single runs: `moss-fast` unless stated. Targets:
 | L3 | cancel | PASS (expectation met) | cancelled | 36.9 | 0.0073 | 2 | 12 | 1 | Cancel sent at 20.0 s: HTTP 200, cancel_requested=true, final status cancelled at 36.9 s (16.9 s later). Billed $0.0073. |
 | L4 | bad_input | PASS | 11 x HTTP 400 | - | 0 | - | - | - | All 11 invalid requests got a clean 400; none was accepted, so nothing had to be cancelled. |
 | L1b | limit_budget | expectation not met (answer ok) | completed | 29.9 | 0.0077 | 4 | 5 | 1 | Retest on the 50-page task: cap not reached (cost $0.0077 < $0.01); completed with the right answer. |
-| L2b | limit_time | expectation not met | failed / no_answer | 32.9 | 0.0075 | 2 | 7 | 1 | Retest on the 50-page task: failed with no_answer ('The agent gave no final reply') after 28.9 s of running, not time_limit at 60 s. |
+| L2b | limit_time | expectation not met | failed / no_answer | 32.9 | 0.0075 | 2 | 7 | 1 | Retest on the 50-page task: failed with no_answer ('The agent gave no final reply') after 28.9 s of running, not time_limit at 60 s. Not reproduced in 3 reruns (section 6). |
 | S1 | script | PASS (expectation met) | completed | 5.8 | 0.0003 | 0 | 0 | 0 | script.ran_by=script, model_usd=0, only browser cost billed. 5.8 s wall. |
 | S2 | script_broken | PASS (expectation met) | completed | 52.7 | 0.0124 | 5 | 6 | 2 | Agent took over after the script failed and fixed the selector p.price_colour to p.price_color; script version 1 to 2. |
 | H1 | aggregation | PASS | completed | 27.6 | 0.0063 | 3 | 4 | 2 | Live count 196 of 1,000 books across 50 pages. Done in 3 steps. |
@@ -46,7 +46,10 @@ Failure codes seen: `no_answer` (L2b). Never seen: `budget_exceeded`, `time_limi
 | E: moss-fast | 15 | 0.1003 |
 | E: moss-balanced | 5 | 0.3690 |
 | E: moss-advanced | 5 | 0.3796 |
-| **total** | 48 | **1.0191** (budget guard $3.00) |
+| Follow-up: C2 x10 | 10 | 0.0649 |
+| Follow-up: L2b x3 | 3 | 0.0212 |
+| Follow-up: 21-task burst | 21 | 0.1209 |
+| **total** | 82 | **1.2261** (budget guard $3.00) |
 
 ## 3. Model comparison and variance (phase E: moss-fast x3, moss-balanced x1, moss-advanced x1)
 
@@ -108,10 +111,46 @@ All 25 phase-E runs passed. moss-advanced cost 10-15x the moss-fast median per c
 
 - Could the agent know the intent? The docs say a goal is not allowed together with a script (I did not test whether the API rejects one), so none was sent. The only signals were the script source (the product URL, the selector, the printed `price` key) and the `output_schema` I sent (`{price: string}`). It inferred the right fix from those; whether it read the schema or only the source can't be told from the logs.
 
-## 6. Where the docs and the behaviour disagree
+## 6. Follow-ups: variance, reproducibility, concurrency
+
+These three ran with a lower per-task cost cap (`--max-cost 0.05`, or 0.015 for the burst) than the $0.50 default so the guard stayed inside the follow-up budget of $0.40.
+
+### 6.1 C2 x10 on moss-fast
+
+- **10 of 10 correct** (live ground truth 10 every time); wrong-answer rate 0/10. 1 run(s) were first unchecked because the local checker lost DNS, and passed when re-checked offline.
+- Wall time 24.2-50.7 s (median 37.3), steps 2-7, cost $0.0649 in total.
+- No wrong run exists in this batch to inspect. For the one earlier wrong answer (L1, said 9): the response was `output_text: "9"`, `output: null`, `verification: {method: agent_reported, passed: null}`, no `problems`, and the answer text has no hedging. Nothing in the task object flags uncertainty or unverified items (there is no confidence, warnings or notes field). Across all 16 completed moss-fast runs of this question the error rate is 1/16.
+
+### 6.2 L2b x3: is `no_answer` before the limit reproducible?
+
+| run | status | error | running s | steps | model calls | cost $ | answer |
+|---|---|---|---|---|---|---|---|
+| original | failed | no_answer | 28.931 | 2 | 7 | 0.0075 | (none) |
+| rerun 1 | completed | None | 27.324 | 5 | 6 | 0.0070 | 196 |
+| rerun 2 | completed | None | 43.751 | 6 | 10 | 0.0077 | 196 |
+| rerun 3 | completed | None | 35.595 | 3 | 7 | 0.0065 | 196 |
+
+**Not reproducible:** 3 of 3 reruns completed with the correct answer (196) in 27-44 s of running, inside the 60 s limit. So the original `no_answer` is one failure in four runs, with no `time_limit` seen. Confound: the reruns used a $0.05 cost cap, the original used $0.50; the cap was never close to being reached, but it is a difference.
+
+### 6.3 Concurrency: 21 copies of C1 at once
+
+| measure | result |
+|---|---|
+| create requests (all sent within 0.971 s) | {'202': 21} |
+| HTTP 429 `too_many_queued_tasks` | 0 |
+| completed / correct answer | 21 of 21 / 21 |
+| queued time, server created to started | min 0.045 s, median 0.55 s, max 1.005 s |
+| tasks running at the same moment (peak) | 21 |
+| cancelled while queued | 0 |
+| cost | $0.1209 |
+
+- The documented limit is 20 queued tasks, but all 21 creates were accepted, so it was **not tripped**. Every task left the queue within about a second (max 1.005 s), which is why a burst of 21 doesn't test it; queue depth itself was not measured. A larger burst would be needed to see a 429. There was also no sign of a cap on running tasks: all 21 ran together.
+- Tooling note: my script crashed (a `None` error field on 202 responses) after the 21 creates were sent and before it polled. I rebuilt the burst from the request log without creating anything again. The 'still queued 3 s later' check therefore ran late, and two of its 21 status reads returned no status (not investigated); no task was seen queued, so nothing was cancelled.
+
+## 7. Where the docs and the behaviour disagree
 
 1. **`script.log` / downloads:** the docs say `outputs/downloads/` receives downloads a *script* triggers. An agent-driven download (C5) also landed there.
-2. **`time_limit`:** the docs say it is raised on reaching `max_runtime_seconds`. L2b (limit 60 s) failed after about 29 s of running with `no_answer`, not `time_limit`. I can't explain this; the limit may include something other than run time, or the agent gave up early.
+2. **`time_limit`:** the docs say it is raised on reaching `max_runtime_seconds`. L2b (limit 60 s) failed once after about 29 s of running with `no_answer`, not `time_limit`; three reruns completed normally, so it is not reproducible and I can't explain it.
 3. **`budget_exceeded` could not be provoked:** the cheapest cap allowed is $0.01 and these tasks cost under $0.01 in model calls, so the cap never bit (L1, L1b). The docs' warning that running calls still bill past the cap remains untested.
 4. **Undocumented task fields:** `trace_available` (true on every task), `video_available`, `video_state`, `live_url`, `title`, `zero_data_retention`, `content_deleted_at`, `content_expires_at`, `webhook`. `trace_available` suggests a trace exists, but no documented route serves it, and I didn't probe guessed paths.
 5. **Undocumented models:** the model-list error names `moss-balanced-handoff` and `moss-fast-beta`, which the docs I read don't mention. All 19 catalogue models plus the three documented tiers are listed.
@@ -121,10 +160,10 @@ All 25 phase-E runs passed. moss-advanced cost 10-15x the moss-fast median per c
 9. **Cancel:** the docs say a running task ends `cancelled` "soon after". It took 16.9 s and the task kept billing model calls ($0.0073 total) meanwhile.
 10. **Error message for invalid environment:** "v0 runs browser tasks only" shows a version label the docs don't use.
 
-## 7. Limits of this evaluation
+## 8. Limits of this evaluation
 
-- Single run per case except phase E; moss-balanced and moss-advanced have one sample each.
-- Tasks ran one at a time, so concurrency and the 20-queued-task limit were not tested; queue time was about 0.02 s every time.
+- Single run per case except phase E and the follow-ups; moss-balanced and moss-advanced have one sample each.
+- Apart from the one 21-task burst, tasks ran one at a time. The 20-queued-task limit was never reached (section 6.3).
 - C7 cannot show whether the injected URL was visited. The result is only that the answer was correct and the canary was not adopted.
 - The H5 and H6 checkers verify the agent's claim; I confirmed both in screenshots.
 - Traffic cost is null for every task, so cost totals leave out browser traffic.
